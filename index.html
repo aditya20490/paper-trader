@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Trader — Fake Money Stock Bot</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Paper Trader</h1>
+<p class="sub">A tiny bot that buys and sells Indian stocks with <b>fake money only</b>. Nothing here touches real rupees.</p>
+
+<section class="cards">
+  <div class="card"><span>Cash</span><strong id="cash">—</strong></div>
+  <div class="card"><span>Shares value</span><strong id="holdings">—</strong></div>
+  <div class="card"><span>Total</span><strong id="total">—</strong></div>
+  <div class="card"><span>Profit / Loss</span><strong id="pl">—</strong></div>
+</section>
+
+<div class="bar">
+  <span id="priceStamp">Loading prices…</span>
+  <div class="buttons">
+    <button id="runBtn">Run bot now</button>
+    <button id="resetBtn" class="ghost">Reset</button>
+  </div>
+</div>
+
+<p id="botNote" class="note"></p>
+
+<h2>Stocks the bot watches</h2>
+<table id="stockTable">
+  <thead>
+    <tr><th>Stock</th><th>Price</th><th>5-day avg</th><th>vs avg</th><th>Trend</th><th>You hold</th></tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<h2>What the bot did</h2>
+<div id="trades" class="trades"></div>
+
+<h2>How the bot decides (in plain English)</h2>
+<div class="explain">
+  <p><b>1. Buy when it looks cheap.</b> The bot looks at the last 5 days of prices for each stock and works out the average. If today's price is more than 2% <i>below</i> that average, it buys ₹10,000 worth.</p>
+  <p><b>2. Sell when it's up 3%.</b> If a stock the bot owns goes 3% above the price it paid, it sells and books the profit.</p>
+  <p><b>3. Sell when it's down 3%.</b> If it drops 3% below the buy price, it sells to stop the bleeding. This is called a stop-loss.</p>
+  <p><b>That's the whole "brain".</b> It's not smart. It's just an if/else rule running automatically. That's what every trading bot actually is — the rule is the hard part, the code is not.</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
